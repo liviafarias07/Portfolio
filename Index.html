@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lívia Farias — Desenvolvedora de Software</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="script" href="script.js"> 
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Livia<span>.dev</span></div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+    </ul>
+    <a href="#contato" class="nav-cta">Vamos conversar</a>
+  </nav>
+</header>
+
+<main>
+
+ <!-- ===================== CABEÇALHO ===================== -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+
+    <!-- COLUNA ESQUERDA: texto principal -->
+    <div class="hero-content">
+
+      <!-- assinatura em formato de código-->
+      <div class="code-signature">
+        <span class="key">const</span>
+        <span class="var">&nbsp;desenvolvedora&nbsp;</span>
+        <span class="punc">=</span>
+        <span class="str">&nbsp;"Lívia Farias"</span>
+        <span class="punc">;</span>
+        <span class="cursor-blink"></span>
+      </div>
+
+      <!--título de impacto -->
+      <h1>Transformo ideias em <em>experiências digitais</em>.</h1>
+
+      <p class="hero-sub">
+        Atuo com desenvolvimento Full
+        Stack e design. Crio soluções completas, do back-end ao
+        front-end, desenvolvendo sistemas e interfaces responsivas.
+        Também trabalho com projetos que unem tecnologia,
+        funcionalidade e design para transformar ideias em soluções
+        digitais completas. Explore meus projetos e conheça mais
+        sobre o meu trabalho.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
+        <!-- EDITAR AQUI: link do currículo em PDF -->
+        <a href="C:\Users\livia\OneDrive\Documentos\Livia Farias\Site\Imagens\LiviaFarias.docx.pdf" class="btn btn-ghost">Baixar currículo</a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="stat"><b>2+</b><span>Anos de experiência</span></div>
+        <div class="stat"><b>3+</b><span>Projetos entregues</span></div>
+        <div class="stat"><b>5+</b><span>Tecnologias no dia a dia</span></div>
+      </div>
+
+    </div>
+
+    <!-- COLUNA DIREITA: cards interativos -->
+    <div class="hero-cards-wrap">
+      <div class="hero-card term-card">
+        <div class="term-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="term-line">
+          <span class="term-prompt">&gt;&gt;&gt;</span>
+          <input id="term-input" type="text" value='print("Olá, seja bem vindo!")' spellcheck="false" />
+          <button id="term-run" aria-label="Executar">↵</button>
+        </div>
+        <div id="term-error" class="term-error"></div>
+        <div id="term-output" class="term-output"></div>
+      </div>
+
+      <div class="hero-card count-card">
+        <span id="proj-count" class="count-number">0</span>
+        <span class="count-label">projetos entregues</span>
+      </div>
+
+      <div class="hero-card pac-card">
+        <div class="loader-wrapper">
+          <div class="packman"></div>
+          <div class="dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Layout de duas colunas: texto à esquerda, cards à direita */
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  
+  .hero-content {
+    flex: 1 1 600px;
+    min-width: 400px;
+  }
+ 
+  .hero-cards-wrap {
+    position: relative;
+    flex: 0 0 630px;
+    width: 630px;
+    height: 600px;
+    font-family: system-ui, sans-serif;
+  }
+ 
+
+  /* Empilha em telas menores (tablet/celular) */
+  @media (max-width: 1100px) {
+    .hero-inner {
+      flex-direction: column;
+    }
+    .hero-cards-wrap {
+      width: 100%;
+      flex: 1 1 auto;
+      order: -1; /* cards aparecem antes do texto no mobile, tire essa linha se preferir depois */
+    }
+  }
+
+  .hero-card {
+    position: absolute;
+    border-radius: 14px;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+
+  /* Card 1 - terminal */
+  .term-card {
+    background: #3D1029;
+    top: 45px;
+    left: 30px;
+    width: 450px;
+    height: 200px;
+    padding: 24px;
+    transform: rotate(-7deg);
+    z-index: 2;
+  }
+
+  .term-dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .term-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .term-dots span:nth-child(1) { background: #ED93B1; }
+  .term-dots span:nth-child(2) { background: #D4537E; }
+  .term-dots span:nth-child(3) { background: #993556; }
+
+  .term-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .term-prompt {
+    color: #ED93B1;
+    font-family: monospace;
+    font-size: 18px;
+  }
+
+  #term-input {
+    background: transparent;
+    border: none;
+    color: #F4C0D1;
+    font-family: monospace;
+    font-size: 18px;
+    flex: 1;
+    outline: none;
+    padding: 0;
+  }
+
+  #term-run {
+    background: #D4537E;
+    border: none;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    color: #4B1528;
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .term-error {
+    font-family: monospace;
+    font-size: 15px;
+    color: #F09595;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .term-output {
+    font-family: monospace;
+    font-size: 18px;
+    color: #FFFFFF;
+    margin-top: 12px;
+    min-height: 24px;
+  }
+
+  /* Card 2 - contador de projetos */
+  .count-card {
+    background: #FBEAF0;
+    top: 160px;
+    left: 400px;
+    width: 350px;
+    height: 200px;
+    border: 1px solid #D4537E;
+    transform: rotate(6deg);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.25s ease;
+    cursor: default;
+  }
+
+  .count-card:hover {
+    transform: rotate(4deg) translateY(-6px) scale(1.03);
+  }
+
+  .count-number {
+    font-size: 84px;
+    font-weight: 500;
+    color: #4B1528;
+    line-height: 1;
+  }
+
+  .count-label {
+    font-size: 25px;
+    color: #993556;
+    margin-top: 16px;
+  }
+
+  /* Card 3 - pac-man */
+  .pac-card {
+    background: #FFFFFF;
+    top: 320px;
+    left: 90px;
+    width: 350px;
+    height: 120px;
+    border: 1px solid #D4537E;
+    transform: rotate(-3deg);
+    z-index: 1;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pac-card:hover {
+    transform: rotate(-1deg) translateY(-6px) scale(1.03);
+  }
+
+  .loader-wrapper {
+    position: relative;
+    width: 140px;
+    height: 30px;
+  }
+
+  .packman {
+    position: relative;
+    width: 0;
+    height: 0;
+  }
+
+  .loader-wrapper .packman::before {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 25px;
+    background-color: #4B1528;
+    border-radius: 100px 100px 0 0;
+    transform: translate(-50%, -50%);
+    animation: pac-top 0.5s linear infinite;
+    transform-origin: center bottom;
+  }
+
+  .loader-wrapper .packman::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 25px;
+    background-color: #4B1528;
+    border-radius: 0 0 100px 100px;
+    transform: translate(-50%, 50%);
+    animation: pac-bot 0.5s linear infinite;
+    transform-origin: center top;
+  }
+
+  @keyframes pac-top {
+    0% { transform: translate(-50%, -50%) rotate(0); }
+    50% { transform: translate(-50%, -50%) rotate(-30deg); }
+    100% { transform: translate(-50%, -50%) rotate(0); }
+  }
+
+  @keyframes pac-bot {
+    0% { transform: translate(-50%, 50%) rotate(0); }
+    50% { transform: translate(-50%, 50%) rotate(30deg); }
+    100% { transform: translate(-50%, 50%) rotate(0); }
+  }
+
+  .dots .dot {
+    position: absolute;
+    z-index: -1;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #D4537E;
+  }
+
+  .dots .dot:nth-child(1) {
+    left: 90px;
+    animation: dot-stage1 0.5s infinite;
+  }
+
+  .dots .dot:nth-child(2) {
+    left: 60px;
+    animation: dot-stage1 0.5s infinite;
+  }
+
+  .dots .dot:nth-child(3) {
+    left: 30px;
+    animation: dot-stage1 0.5s infinite;
+  }
+
+  .dots .dot:nth-child(4) {
+    left: 10px;
+    animation: dot-stage2 0.5s infinite;
+  }
+
+  @keyframes dot-stage1 {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-24px, 0); }
+  }
+
+  @keyframes dot-stage2 {
+    0% { transform: scale(1); }
+    5%, 100% { transform: scale(0); }
+  }
+
+  /* Cards empilham dentro de si mesmos em telas bem pequenas */
+  @media (max-width: 480px) {
+    .hero-cards-wrap {
+      height: auto;
+    }
+    .hero-card {
+      position: static;
+      transform: none !important;
+      width: 100% !important;
+      margin-bottom: 16px;
+    }
+  }
+</style>
+
+<script>
+(function () {
+  var PROJECT_COUNT = 3; // sincronizado com o "3+" do hero-meta
+
+  function runTerm() {
+    var input = document.getElementById('term-input');
+    var out = document.getElementById('term-output');
+    var err = document.getElementById('term-error');
+    var val = input.value.trim();
+    var match = val.match(/^print\((.*)\)$/s);
+
+    err.style.display = 'none';
+
+    if (!match) {
+      err.textContent = 'Digite um comando print(...) válido';
+      err.style.display = 'block';
+      out.textContent = '';
+      return;
+    }
+
+    var inner = match[1].trim();
+    if (
+      (inner.startsWith('"') && inner.endsWith('"')) ||
+      (inner.startsWith("'") && inner.endsWith("'"))
+    ) {
+      inner = inner.slice(1, -1);
+    }
+
+    out.textContent = '';
+    var i = 0;
+    var iv = setInterval(function () {
+      out.textContent += inner[i];
+      i++;
+      if (i >= inner.length) clearInterval(iv);
+    }, 25);
+  }
+
+  document.getElementById('term-run').addEventListener('click', runTerm);
+  document.getElementById('term-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') runTerm();
+  });
+
+  function animateCount() {
+    var el = document.getElementById('proj-count');
+    var current = 0;
+    var step = Math.max(1, Math.round(PROJECT_COUNT / 30));
+    var iv = setInterval(function () {
+      current += step;
+      if (current >= PROJECT_COUNT) {
+        current = PROJECT_COUNT;
+        clearInterval(iv);
+      }
+      el.textContent = current;
+    }, 40);
+  }
+  animateCount();
+})();
+</script>
+
+
+
+<!-- ===================== SOBRE ===================== -->
+<section id="sobre">
+  <div class="wrap">
+    <div class="about-layout reveal">
+     <div class="avatar-frame">
+    <div>
+        <img src="C:\Users\livia\OneDrive\Documentos\Livia Farias\Site\Imagens\png  (33).png" alt="Foto de Lívia Farias">
+    </div>
+</div>
+      <div class="about-text">
+        <div class="eyebrow">Sobre mim</div>
+        <h2>Curiosa por natureza, organizada por profissão.</h2>
+        <!-- EDITAR AQUI: seu texto sobre você -->
+        <p>
+          Comecei na área trocando planilhas por scripts e nunca mais parei.
+          Hoje trabalho principalmente com JavaScript/TypeScript, React e
+          Node.js, mas gosto de entender o produto de ponta a ponta —
+          da experiência da pessoa usuária até a arquitetura por trás.
+        </p>
+        <p>
+          Acredito que bom código é aquele que outra pessoa entende sem
+          precisar me perguntar nada. Fora do trabalho, gosto de mentorar
+          quem está começando na tecnologia e de aprender um pouco de
+          design a cada projeto novo.
+        </p>
+        <ul class="about-tags">
+          <li>Fortaleza, CE</li>
+          <li>Disponível para freelas</li>
+          <li>Trabalho remoto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Stack</div>
+      <h2>Ferramentas que uso todos os dias</h2>
+      <p>Uma seleção honesta do que domino bem — não uma lista de tudo que já toquei uma vez.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <span class="tag-label">Front-end</span>
+        <h3>Interface & experiência</h3>
+        <ul class="skill-pills">
+          <li>React</li>
+          <li>TypeScript</li>
+          <li>Next.js</li>
+          <li>Tailwind CSS</li>
+          <li>Figma</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <span class="tag-label">Back-end</span>
+        <h3>Servidor & dados</h3>
+        <ul class="skill-pills">
+          <li>Node.js</li>
+          <li>PostgreSQL</li>
+          <li>Express</li>
+          <li>Prisma</li>
+          <li>REST / GraphQL</li>
+        </ul>
+      </div>
+      <div class="skill-card reveal">
+        <span class="tag-label">Ferramentas</span>
+        <h3>Fluxo de trabalho</h3>
+        <ul class="skill-pills">
+          <li>Git & GitHub</li>
+          <li>Docker</li>
+          <li>CI/CD</li>
+          <li>Jest</li>
+          <li>Notion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJETOS ===================== -->
+<section id="projetos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Trabalhos selecionados</div>
+      <h2>Projetos recentes</h2>
+      <p>Um recorte do que venho construindo — do protótipo à produção.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- EDITAR AQUI: PROJETO 1 -->
+      <div class="project-card reveal">
+        <div class="project-media"><span>[ imagem / captura do projeto ]</span></div>
+        <div class="project-body">
+          <h3>Plataforma de gestão financeira</h3>
+          <p>Painel web para pequenas empresas acompanharem fluxo de caixa e emitirem relatórios em tempo real.</p>
+          <ul class="project-tags">
+            <li>React</li><li>Node.js</li><li>PostgreSQL</li>
+          </ul>
+          <div class="project-links">
+            <a href="#">Ver projeto ↗</a>
+            <a href="#">Código-fonte</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITAR AQUI: PROJETO 2 -->
+      <div class="project-card reveal">
+        <div class="project-media"><span>[ imagem / captura do projeto ]</span></div>
+        <div class="project-body">
+          <h3>App de agendamento para clínicas</h3>
+          <p>Sistema de marcação de consultas com lembretes automáticos por e-mail e SMS.</p>
+          <ul class="project-tags">
+            <li>Next.js</li><li>Prisma</li><li>TypeScript</li>
+          </ul>
+          <div class="project-links">
+            <a href="#">Ver projeto ↗</a>
+            <a href="#">Código-fonte</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITAR AQUI: PROJETO 3 -->
+      <div class="project-card reveal">
+        <div class="project-media"><span>[ imagem / captura do projeto ]</span></div>
+        <div class="project-body">
+          <h3>E-commerce de moda autoral</h3>
+          <p>Loja virtual com checkout próprio, integração de pagamentos e painel de estoque.</p>
+          <ul class="project-tags">
+            <li>React</li><li>Stripe</li><li>Tailwind</li>
+          </ul>
+          <div class="project-links">
+            <a href="#">Ver projeto ↗</a>
+            <a href="#">Código-fonte</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDITAR AQUI: PROJETO 4 -->
+      <div class="project-card reveal">
+        <div class="project-media"><span>[ imagem / captura do projeto ]</span></div>
+        <div class="project-body">
+          <h3>Dashboard de dados educacionais</h3>
+          <p>Visualização de indicadores escolares para gestores públicos tomarem decisões mais rápidas.</p>
+          <ul class="project-tags">
+            <li>D3.js</li><li>Express</li><li>Docker</li>
+          </ul>
+          <div class="project-links">
+            <a href="#">Ver projeto ↗</a>
+            <a href="#">Código-fonte</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRAJETÓRIA ===================== -->
+<section id="trajetoria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Trajetória</div>
+      <h2>Como cheguei até aqui</h2>
+    </div>
+
+    <div class="timeline reveal">
+      <!-- EDITAR AQUI: experiências, da mais recente para a mais antiga -->
+      <div class="timeline-item">
+        <div class="when">2024 — atual</div>
+        <h3>Desenvolvedora Full-stack Sênior · Empresa X</h3>
+        <p>Lidero o desenvolvimento do módulo de pagamentos e mentoro duas desenvolvedoras júnior no time de produto.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">2022 — 2024</div>
+        <h3>Desenvolvedora Front-end · Empresa Y</h3>
+        <p>Reconstruí a interface principal do produto, reduzindo o tempo de carregamento em 40%.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">2020 — 2022</div>
+        <h3>Estágio em Desenvolvimento · Empresa Z</h3>
+        <p>Primeiros passos profissionais em JavaScript, dando suporte ao time de produto e QA.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="when">2019</div>
+        <h3>Bacharelado em Ciência da Computação</h3>
+        <p>Formação com foco em engenharia de software e estruturas de dados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTATO ===================== -->
+<section id="contato">
+  <div class="wrap reveal">
+    <div class="eyebrow">Contato</div>
+    <h2>Vamos construir algo juntas?</h2>
+    <p class="lead">Estou aberta a novos projetos, colaborações e <br> oportunidades. Me manda uma mensagem.</p>
+
+    <div class="contact-actions">
+      <!-- EDITAR AQUI: seu e-mail real -->
+      <a href="mailto:liviafarias347@gmail.com" class="btn btn-primary">liviafarias347@gmail.com</a>
+      <a href=""mailto:liviafarias347@gmail.com" class="btn btn-ghost">Agendar conversa</a>
+    </div>
+
+    <div class="social-row">
+      <!-- EDITAR AQUI: seus links reais -->
+      <a href="https://github.com/liviafarias07" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.78-.25.78-.55 0-.27-.01-1.15-.02-2.09-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.2.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/l%C3%ADvia-farias07/" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+      </a>
+      <a href="mailto:liviafarias347@gmail.com" aria-label="E-mail">
+        <svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5 7.8 6.1 7.8-6.1H4.2Zm15.8 1.4-7.6 5.95a1 1 0 0 1-1.2 0L3.6 7.4V18h16.4V7.4Z"/></svg>
+      </a>
+      <a href="https://www.behance.net/liviafarias3" aria-label="behance">
+            <svg xmlns="http://www.w3.org/2000/svg"viewBox="0 0 24 24"width="32"height="32"fill="currentColor">
+        <path d="M7.1 5.2c2.7 0 4.3 1.1 4.3 3.4 0 1.4-.7 2.4-1.8 2.9 1.5.5 2.4 1.6 2.4 3.3 0 2.5-1.9 4-4.8 4H2.5V5.2h4.6zm-.3 4.9c1.2 0 1.9-.5 1.9-1.4s-.7-1.4-1.9-1.4H5.2v2.8h1.6zm.2 5.9c1.4 0 2.2-.6 2.2-1.7 0-1.1-.8-1.7-2.2-1.7H5.2V16h1.8zM14.1 9.1h6.3V10h-6.3V9.1zm3.1 1.5c2.8 0 4.5 2 4.5 5v.5h-6.5c.1 1.3.8 2 2.1 2 1 0 1.6-.4 1.9-1.2h2.3c-.5 1.9-2.1 3-4.3 3-3 0-4.7-2-4.7-4.7s1.8-4.6 4.7-4.6zm2.1 3.8c-.1-1.2-.8-1.9-2-1.9-1.1 0-1.9.7-2.1 1.9h4.1z"/>
+    </svg>    
+    </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 - Lívia Farias. Feito com carinho.
+</footer>
+
+<script>
+  // Menu mobile simples: transforma os links em lista suspensa se a tela for pequena
+  // (mantido enxuto de propósito — dá pra evoluir depois)
+
+  // Revelação suave dos elementos ao rolar a página
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</main>
+</body>
+</html>
