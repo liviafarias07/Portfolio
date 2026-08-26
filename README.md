@@ -19,25 +19,6 @@ A proposta é unir **desenvolvimento, tecnologia e criatividade**, mostrando na 
 * Git
 * GitHub
 
-## Estrutura
-
-```text
-📁 Images
-└── Imagens utilizadas no portfólio
-
-📄 Índice.html
-└── Estrutura principal do site
-
-📄 estilo.css
-└── Estilização e responsividade
-
-📄 script.js
-└── Interações e funcionalidades
-
-📄 teste1.py
-└── Arquivo utilizado para testes em Python
-```
-
 ## O que você encontrará
 
 * Sobre mim
